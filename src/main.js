@@ -1,6 +1,8 @@
 import { setupMIDI } from './midi_handler.js';
 import { setupAudio } from './audio_engine.js';
 import { startRecording, stopRecording, exportMP3, handleRecordEvent } from './recorder.js';
+import { setupTheory } from './theory_controller.js';
+import { BeatsPlayer } from './beat_player.js';
 
 const statusEl = document.getElementById('status');
 const recordBtn = document.getElementById('record-btn');
@@ -11,6 +13,7 @@ const logEl = document.getElementById('midi-log');
 
 let midiAccess = null;
 let audioEngine = null;
+let beatsPlayer = null;
 
 function log(message) {
     const time = new Date().toLocaleTimeString();
@@ -35,6 +38,9 @@ async function init() {
 
         // Initialize Audio (will resume context on first click if needed)
         audioEngine = await setupAudio();
+
+        // Initialize Beats Player
+        beatsPlayer = new BeatsPlayer(audioEngine.context, audioEngine.context.destination);
 
         // Set up MIDI message handling
         onMIDIMessage((message) => {
@@ -70,7 +76,12 @@ async function init() {
         });
 
         // Set up Synth UI Controls
-        const controls = ['waveform', 'filterCutoff', 'attack', 'release', 'delayMix', 'reverbMix', 'lfoRate', 'lfoAmount'];
+        const controls = [
+            'waveform', 'filterCutoff', 'filterResonance', 
+            'attack', 'decay', 'sustain', 'release', 
+            'delayTime', 'delayFeedback', 'delayMix', 'reverbMix', 
+            'lfoRate', 'lfoAmount'
+        ];
         controls.forEach(id => {
             const el = document.getElementById(id);
             el.addEventListener('input', (e) => {
@@ -79,11 +90,44 @@ async function init() {
             });
         });
 
+        // Set up Beats Player UI Controls
+        const beatToggleBtn = document.getElementById('beat-toggle-btn');
+        const beatBpmInput = document.getElementById('beat-bpm');
+        const bpmValueSpan = document.getElementById('bpm-value');
+        const beatPatternSelect = document.getElementById('beat-pattern');
+        const beatVolumeInput = document.getElementById('beat-volume');
+
+        beatToggleBtn.addEventListener('click', async () => {
+            if (audioEngine.context.state === 'suspended') {
+                await audioEngine.context.resume();
+            }
+            const playing = beatsPlayer.toggle();
+            beatToggleBtn.innerText = playing ? 'Stop Beat' : 'Start Beat';
+            beatToggleBtn.style.background = playing ? '#f44336' : '#4caf50';
+        });
+
+        beatBpmInput.addEventListener('input', (e) => {
+            const bpm = parseInt(e.target.value);
+            bpmValueSpan.innerText = bpm;
+            beatsPlayer.setBpm(bpm);
+        });
+
+        beatPatternSelect.addEventListener('change', (e) => {
+            beatsPlayer.setPattern(e.target.value);
+        });
+
+        beatVolumeInput.addEventListener('input', (e) => {
+            beatsPlayer.setVolume(parseFloat(e.target.value));
+        });
+
         // Update UI when MIDI knobs are turned
         audioEngine.onSettingChange((key, value) => {
             const el = document.getElementById(key);
             if (el) el.value = value;
         });
+
+        // Setup Music Theory Panel
+        setupTheory(audioEngine);
 
     } catch (err) {
         console.error('Initialization failed:', err);

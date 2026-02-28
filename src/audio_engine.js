@@ -134,9 +134,12 @@ export async function setupAudio() {
             const now = audioCtx.currentTime;
             switch(key) {
                 case 'filterCutoff': filter.frequency.setTargetAtTime(value, now, 0.1); break;
+                case 'filterResonance': filter.Q.setTargetAtTime(value, now, 0.1); break;
                 case 'lfoRate': lfo.frequency.setTargetAtTime(value, now, 0.1); break;
                 case 'lfoAmount': lfoGain.gain.setTargetAtTime(value, now, 0.1); break;
                 case 'delayMix': delayMix.gain.setTargetAtTime(value, now, 0.1); break;
+                case 'delayTime': delay.delayTime.setTargetAtTime(value, now, 0.1); break;
+                case 'delayFeedback': delayFeedback.gain.setTargetAtTime(value, now, 0.1); break;
                 case 'reverbMix': reverbMix.gain.setTargetAtTime(value, now, 0.1); break;
             }
             if (fromMIDI && onSettingChangeCallback) {
@@ -149,6 +152,8 @@ export async function setupAudio() {
         context: audioCtx, 
         handleMIDI, 
         updateSetting,
-        onSettingChange: (cb) => { onSettingChangeCallback = cb; }
+        onSettingChange: (cb) => { onSettingChangeCallback = cb; },
+        playNote,
+        stopNote
     };
 }
