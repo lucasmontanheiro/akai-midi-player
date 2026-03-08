@@ -141,9 +141,6 @@ async function init() {
         // Setup Music Theory Panel
         setupTheory(audioEngine);
 
-        // Tab Switching Logic
-        setupTabs();
-
     } catch (err) {
         console.error('Initialization failed:', err);
         updateStatus('disconnected', 'Error: ' + err.message);
@@ -348,6 +345,8 @@ function setupChordSequencerUI() {
         });
     };
 }
+
+function setupBeatMachineUI() {
     const sequencerEl = document.getElementById('bm-sequencer');
     const toggleBtn = document.getElementById('bm-toggle-btn');
     const bpmInput = document.getElementById('bm-bpm');
@@ -443,4 +442,5 @@ refreshMidiBtn.addEventListener('click', () => {
 });
 
 // Start initialization
+setupTabs();
 init();

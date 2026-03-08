@@ -548,54 +548,6 @@
         </div>
     </div>
 
-    <div class="app-container" id="beat-machine-tab" style="display: none;">
-        <div class="main-content" style="max-width: 1000px;">
-            <h1>Beat Machine (T-8 Style)</h1>
-            
-            <div class="beat-controls-top">
-                <button id="bm-toggle-btn" class="refresh-midi-btn">Start</button>
-                <div class="control-group" style="flex-direction: row; align-items: center; gap: 10px;">
-                    <label>BPM</label>
-                    <input type="range" id="bm-bpm" min="60" max="200" value="120" style="width: 100px;">
-                    <span id="bm-bpm-value">120</span>
-                </div>
-            </div>
-
-            <div class="sequencer-container" id="bm-sequencer">
-                <!-- Tracks will be generated here -->
-            </div>
-
-            <div class="synth-controls" style="margin-top: 2rem; border: 1px solid #ff9800;">
-                <h3 style="grid-column: span 2; margin: 0; color: #ff9800;">303 Bass Synth Controls</h3>
-                <div class="control-group">
-                    <label>Cutoff</label>
-                    <input type="range" id="bm-bass-cutoff" min="50" max="2000" value="400">
-                </div>
-                <div class="control-group">
-                    <label>Resonance</label>
-                    <input type="range" id="bm-bass-resonance" min="0" max="20" value="10">
-                </div>
-                <div class="control-group">
-                    <label>Env Mod</label>
-                    <input type="range" id="bm-bass-envmod" min="0" max="2000" value="500">
-                </div>
-                <div class="control-group">
-                    <label>Decay</label>
-                    <input type="range" id="bm-bass-decay" min="0.05" max="0.5" step="0.01" value="0.2">
-                </div>
-                <div class="control-group">
-                    <label>Waveform</label>
-                    <select id="bm-bass-waveform">
-                        <option value="sawtooth">Sawtooth</option>
-                        <option value="square">Square</option>
-                    </select>
-                </div>
-            </div>
-        </div>
-    </div>
-
-
-    <script type="module" src="src/main.js"></script>
     <div class="app-container" id="chord-sequencer-tab" style="display: none;">
         <div class="main-content" style="max-width: 1000px;">
             <h1>Chord Sequencer (J-6 Style)</h1>
@@ -638,5 +590,6 @@
             </div>
         </div>
     </div>
+    <script type="module" src="src/main.js"></script>
 </body>
 </html>
